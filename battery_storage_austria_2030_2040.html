@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battery storage in Austria, 2030 vs 2040</title>
+  <style>
+    :root {
+      --ink: #14211c;
+      --muted: #5f6f67;
+      --line: #dbe5e0;
+      --accent: #1f6f5c;
+      --accent-dark: #143b31;
+      --paper: #ffffff;
+      --page: #f4f7f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 52px 28px 64px;
+    }
+
+    h1 {
+      max-width: 18ch;
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+    }
+
+    .dek {
+      max-width: 72ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .dek + .dek { margin-top: 10px; }
+
+    .dek strong { color: var(--ink); font-weight: 600; }
+
+    .interlude {
+      max-width: 72ch;
+      margin: 2px 0;
+    }
+
+    .interlude p {
+      margin: 0 0 12px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .interlude p:last-child { margin-bottom: 0; }
+
+    .before-change {
+      max-width: 72ch;
+      margin: 28px 0 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .section { margin-top: 44px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3vw, 32px);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .maps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .map-card {
+      margin: 0;
+      padding: 20px 22px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(20, 33, 28, 0.05);
+    }
+
+    .map-card--accent { border-color: #b9d6ca; }
+
+    .map-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 4px;
+    }
+
+    .kicker {
+      display: block;
+      margin: 0 0 1px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .map-head h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .unit {
+      padding-bottom: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    svg.map {
+      display: block;
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .region-group { cursor: pointer; }
+
+    .region {
+      fill: #d3e9dc;
+      stroke: #ffffff;
+      stroke-width: 1.2;
+      transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .region-group:hover .region,
+    .region-group:focus-within .region,
+    .region-group.is-active .region {
+      fill: var(--accent);
+      stroke: #0b2e25;
+      stroke-width: 2;
+    }
+
+    .region:focus { outline: none; }
+    .region:focus-visible { outline: none; }
+
+    .region-name,
+    .region-value {
+      pointer-events: none;
+      text-anchor: middle;
+    }
+
+    .region-name {
+      fill: #143b31;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .region-value {
+      fill: #143b31;
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label-group.small .region-name { font-size: 10px; }
+    .label-group.small .region-value { font-size: 16px; }
+
+    .label-group.is-active .region-name,
+    .label-group.is-active .region-value {
+      fill: #ffffff;
+    }
+
+    .map-key {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .map-key strong { color: var(--ink); font-weight: 600; }
+
+    .tooltip {
+      position: fixed;
+      z-index: 50;
+      width: 236px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #143b31;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(10, 30, 24, 0.26);
+      pointer-events: none;
+    }
+
+    .tooltip[hidden] { display: none; }
+
+    .tt-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .tt-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .tt-total {
+      color: #a9c9be;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .tt-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .tt-row span:first-child { color: #a9c9be; }
+
+    .tt-row span:last-child {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .toggle {
+      display: inline-flex;
+      flex: 0 0 auto;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+    }
+
+    .toggle button {
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .toggle button.is-active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .toggle button:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 1px;
+    }
+
+    .chart-card {
+      margin: 0;
+      padding: 20px 22px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(20, 33, 28, 0.05);
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 4px;
+    }
+
+    .chart-head strong {
+      display: inline-block;
+      font-size: 28px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .chart-sub {
+      margin-left: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chart-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    svg#changeChart {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+    }
+
+    .grid {
+      stroke: #e3ebe7;
+      stroke-width: 1;
+    }
+
+    .axis {
+      stroke: #9fb3a9;
+      stroke-width: 1;
+    }
+
+    .axis-label,
+    .axis-unit {
+      fill: #6b7a72;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .axis-unit { font-weight: 600; }
+
+    .bar-label {
+      fill: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .bar {
+      fill: var(--accent);
+      transition: fill 0.12s ease;
+    }
+
+    .bar:hover { fill: #145243; }
+
+    .bar-value {
+      fill: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-card figcaption {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .note {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .note p { margin: 0 0 6px; }
+    .note p:last-child { margin-bottom: 0; }
+    .note strong { color: var(--ink); font-weight: 600; }
+
+    .note a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 32px 18px 48px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .toggle { align-self: flex-start; }
+      .map-card { padding: 16px 14px 12px; }
+      .chart-card { padding: 16px 14px 12px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .map-card,
+      .chart-card { box-shadow: none; break-inside: avoid; }
+      .toggle { display: none; }
+      .tooltip { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>Battery storage in Austria</h1>
+      <p class="dek">
+        Storage of electricity is currently the bottleneck of the expansion of
+        PV in Austria. Battery storage would be a possible solution.
+      </p>
+      <p class="dek">
+        Here's how the grid will develop between 2030 and 2040, according to
+        prognosis.
+      </p>
+    </header>
+
+    <section class="section" id="maps">
+      <div class="section-head">
+        <div>
+          <h2>By region</h2>
+          <p>The number in each region is total battery power in MW.</p>
+        </div>
+      </div>
+
+      <div class="maps">
+
+        <figure class="map-card">
+          <div class="map-head">
+            <div>
+              <p class="kicker">Battery power</p>
+              <h3>2030</h3>
+            </div>
+            <span class="unit">MW</span>
+          </div>
+          <div class="map-scroll">
+          <svg class="map" viewBox="0 0 900 470" role="img"
+               aria-labelledby="map-title-2030 map-desc-2030">
+            <title id="map-title-2030">Battery power by region, 2030</title>
+            <desc id="map-desc-2030">Map of Austria. The number in each region is
+              total battery power in megawatts for 2030. Hover or focus to see
+              household, commercial, and large-scale storage.</desc>
+            <g class="regions">
+          <g class="region-group" data-region="Burgenland" data-year="2030">
+            <path class="region" d="M789.9 294.0 L785.6 308.6 L795.0 317.7 L790.4 324.4 L793.2 329.4 L790.7 338.8 L771.6 340.2 L752.8 361.2 L740.2 367.0 L753.7 339.2 L749.7 328.6 L750.3 314.7 L741.4 284.8 L746.0 277.3 L755.8 273.8 L767.2 268.1 L772.1 259.3 L770.9 249.6 L776.0 238.1 L768.9 229.6 L767.2 222.0 L776.5 200.1 L786.8 190.5 L797.3 196.5 L810.0 178.7 L827.0 168.9 L837.4 172.4 L839.2 162.5 L846.5 159.7 L848.2 172.4 L857.3 176.9 L852.0 182.0 L851.1 193.6 L844.9 200.7 L848.4 208.2 L848.6 224.6 L832.6 228.3 L827.7 225.2 L818.1 229.9 L811.4 222.2 L800.0 219.1 L781.1 234.2 L806.3 241.7 L811.9 252.9 L806.5 267.8 L788.1 275.8 L784.4 283.5 L789.9 294.0Z" tabindex="0"
+                  role="button" aria-label="Burgenland in 2030: total 603 megawatts. Household 332, commercial 109, large-scale 162."></path>
+          </g>
+          <g class="region-group" data-region="Lower Austria" data-year="2030">
+            <path class="region" d="M768.9 229.6 L776.0 238.1 L770.9 249.6 L772.1 259.3 L767.2 268.1 L755.8 273.8 L748.2 259.4 L742.5 262.5 L720.4 251.7 L719.7 242.9 L710.9 241.6 L693.9 224.6 L685.4 224.1 L669.6 214.0 L652.2 218.0 L649.7 223.4 L638.6 226.7 L629.8 225.8 L619.4 231.6 L601.3 226.5 L598.9 211.3 L603.0 205.6 L602.1 201.7 L574.8 186.4 L571.0 177.4 L573.0 170.3 L572.5 158.5 L576.9 149.4 L595.0 161.1 L622.3 150.0 L625.9 143.0 L621.9 133.4 L622.8 126.6 L613.8 112.7 L615.6 105.2 L593.9 94.3 L598.0 77.9 L606.6 64.3 L622.1 64.0 L625.6 26.0 L637.8 28.2 L644.9 35.2 L662.5 30.3 L681.7 41.1 L704.0 49.3 L713.8 47.6 L738.0 63.3 L762.4 66.0 L771.5 63.9 L779.6 54.7 L788.8 54.2 L804.4 64.2 L822.9 67.2 L829.4 81.6 L831.0 94.4 L821.4 110.2 L822.5 123.7 L832.7 137.7 L836.5 151.7 L846.5 159.7 L839.2 162.5 L837.4 172.4 L827.0 168.9 L810.0 178.7 L797.3 196.5 L786.8 190.5 L776.5 200.1 L767.2 222.0 L768.9 229.6Z M764.2 162.3 L776.9 161.8 L785.9 156.4 L794.6 158.1 L790.8 152.4 L789.9 139.7 L776.1 131.3 L754.6 142.8 L753.0 155.1 L764.2 162.3Z" tabindex="0"
+                  role="button" aria-label="Lower Austria in 2030: total 1,349 megawatts. Household 683, commercial 303, large-scale 363."></path>
+          </g>
+          <g class="region-group" data-region="Vienna" data-year="2030">
+            <path class="region" d="M794.6 158.1 L785.9 156.4 L776.9 161.8 L764.2 162.3 L753.0 155.1 L754.6 142.8 L776.1 131.3 L789.9 139.7 L790.8 152.4 L794.6 158.1Z" tabindex="0"
+                  role="button" aria-label="Vienna in 2030: total 242 megawatts. Household 96, commercial 81, large-scale 65."></path>
+          </g>
+          <g class="region-group" data-region="Carinthia" data-year="2030">
+            <path class="region" d="M542.7 433.9 L535.4 427.8 L515.0 422.1 L493.1 421.2 L470.1 414.4 L443.2 416.5 L430.5 410.2 L394.4 403.8 L386.0 403.4 L381.6 399.8 L385.2 387.9 L394.5 384.4 L408.2 382.3 L411.1 379.0 L399.1 367.7 L397.5 360.3 L394.7 358.0 L387.2 349.4 L387.6 340.5 L378.5 329.8 L384.5 325.5 L394.9 330.3 L422.4 342.8 L453.8 330.5 L488.7 339.9 L500.4 354.6 L507.7 358.9 L517.9 354.9 L544.2 334.9 L566.6 346.8 L614.5 336.6 L627.5 347.2 L633.6 357.5 L631.0 377.1 L635.5 381.9 L636.3 395.1 L639.9 398.8 L619.4 407.2 L612.9 421.0 L603.4 424.1 L598.0 431.4 L589.6 435.2 L586.2 444.0 L581.9 437.4 L571.8 433.1 L542.7 433.9Z" tabindex="0"
+                  role="button" aria-label="Carinthia in 2030: total 411 megawatts. Household 198, commercial 101, large-scale 112."></path>
+          </g>
+          <g class="region-group" data-region="Styria" data-year="2030">
+            <path class="region" d="M676.6 397.7 L639.9 398.8 L636.3 395.1 L635.5 381.9 L631.0 377.1 L633.6 357.5 L627.5 347.2 L614.5 336.6 L566.6 346.8 L544.2 334.9 L517.9 354.9 L507.7 358.9 L500.4 354.6 L507.9 346.0 L512.6 329.0 L519.1 323.2 L508.7 305.9 L502.7 300.5 L490.6 303.9 L480.9 301.1 L479.1 289.8 L476.8 279.8 L478.6 271.0 L493.4 270.6 L496.4 261.9 L490.8 253.0 L491.0 245.4 L498.2 233.6 L523.8 234.9 L529.9 247.4 L543.8 243.2 L556.5 248.9 L582.3 231.3 L601.3 226.5 L619.4 231.6 L629.8 225.8 L638.6 226.7 L649.7 223.4 L652.2 218.0 L669.6 214.0 L685.4 224.1 L693.9 224.6 L710.9 241.6 L719.7 242.9 L720.4 251.7 L742.5 262.5 L748.2 259.4 L755.8 273.8 L746.0 277.3 L741.4 284.8 L750.3 314.7 L749.7 328.6 L753.7 339.2 L740.2 367.0 L742.4 391.3 L718.1 387.9 L703.3 388.7 L687.2 403.0 L676.6 397.7Z" tabindex="0"
+                  role="button" aria-label="Styria in 2030: total 800 megawatts. Household 390, commercial 192, large-scale 218."></path>
+          </g>
+          <g class="region-group" data-region="Upper Austria" data-year="2030">
+            <path class="region" d="M571.0 177.4 L574.8 186.4 L602.1 201.7 L603.0 205.6 L598.9 211.3 L601.3 226.5 L582.3 231.3 L556.5 248.9 L543.8 243.2 L529.9 247.4 L523.8 234.9 L498.2 233.6 L491.0 245.4 L490.8 253.0 L496.4 261.9 L493.4 270.6 L478.6 271.0 L471.1 267.4 L468.0 258.1 L472.4 234.5 L464.9 229.1 L462.5 219.8 L447.9 213.0 L447.0 198.2 L452.0 192.6 L448.4 186.6 L433.9 192.1 L418.9 182.3 L401.3 188.3 L390.0 169.8 L403.2 156.6 L410.5 155.1 L420.2 146.5 L435.0 141.3 L445.6 140.1 L458.7 129.2 L463.8 108.0 L462.6 101.1 L470.4 94.5 L492.9 106.7 L502.5 90.9 L499.9 75.0 L504.4 65.8 L522.1 76.9 L525.7 83.2 L524.1 86.9 L531.1 93.6 L556.5 98.8 L570.8 86.5 L593.9 94.3 L615.6 105.2 L613.8 112.7 L622.8 126.6 L621.9 133.4 L625.9 143.0 L622.3 150.0 L595.0 161.1 L576.9 149.4 L572.5 158.5 L573.0 170.3 L571.0 177.4Z M474.7 224.6 L473.3 218.2 L467.0 221.8 L468.6 225.3 L474.7 224.6Z" tabindex="0"
+                  role="button" aria-label="Upper Austria in 2030: total 921 megawatts. Household 443, commercial 227, large-scale 251."></path>
+          </g>
+          <g class="region-group" data-region="Salzburg" data-year="2030">
+            <path class="region" d="M512.6 329.0 L507.9 346.0 L500.4 354.6 L488.7 339.9 L453.8 330.5 L422.4 342.8 L394.9 330.3 L384.5 325.5 L378.5 329.8 L358.7 321.0 L348.6 323.2 L333.6 334.1 L322.3 332.2 L317.3 316.9 L319.0 298.9 L350.0 295.3 L360.6 289.4 L382.3 269.7 L377.5 260.1 L378.6 254.5 L370.5 245.6 L374.7 239.5 L383.5 237.8 L393.5 246.0 L394.9 257.4 L407.2 267.6 L416.7 271.3 L420.8 263.6 L424.9 240.2 L419.0 233.0 L407.2 231.7 L415.6 210.7 L409.6 197.9 L403.0 193.6 L401.3 188.3 L418.9 182.3 L433.9 192.1 L448.4 186.6 L452.0 192.6 L447.0 198.2 L447.9 213.0 L462.5 219.8 L464.9 229.1 L472.4 234.5 L468.0 258.1 L471.1 267.4 L478.6 271.0 L476.8 279.8 L479.1 289.8 L480.9 301.1 L490.6 303.9 L502.7 300.5 L508.7 305.9 L519.1 323.2 L512.6 329.0Z M467.0 221.8 L473.3 218.2 L474.7 224.6 L468.6 225.3 L467.0 221.8Z" tabindex="0"
+                  role="button" aria-label="Salzburg in 2030: total 266 megawatts. Household 136, commercial 58, large-scale 72."></path>
+          </g>
+          <g class="region-group" data-region="Vorarlberg" data-year="2030">
+            <path class="region" d="M103.3 267.9 L104.7 280.8 L115.1 278.4 L117.0 283.2 L112.3 296.3 L115.3 314.3 L107.3 325.3 L107.0 340.4 L102.4 351.1 L106.0 362.3 L99.8 362.4 L85.8 351.4 L78.1 346.8 L77.5 335.4 L49.3 326.6 L51.5 312.4 L42.7 293.1 L51.8 280.3 L56.7 277.2 L56.9 268.7 L49.4 260.0 L47.8 250.5 L62.5 252.8 L73.2 245.2 L80.0 252.3 L91.6 251.8 L94.5 261.9 L103.3 267.9Z" tabindex="0"
+                  role="button" aria-label="Vorarlberg in 2030: total 120 megawatts. Household 65, commercial 22, large-scale 33."></path>
+          </g>
+          <g class="region-group" data-region="East Tyrol" data-year="2030">
+            <path class="region" d="M378.5 329.8 L387.6 340.5 L387.2 349.4 L394.7 358.0 L397.5 360.3 L399.1 367.7 L411.1 379.0 L408.2 382.3 L394.5 384.4 L385.2 387.9 L381.6 399.8 L358.5 396.0 L338.6 378.5 L336.8 365.0 L324.1 358.2 L321.7 343.5 L333.6 334.1 L348.6 323.2 L358.7 321.0 L378.5 329.8Z" tabindex="0"
+                  role="button" aria-label="East Tyrol in 2030: total 24 megawatts. Household 11, commercial 6, large-scale 7."></path>
+          </g>
+          <g class="region-group" data-region="Tyrol" data-year="2030">
+            <path class="region" d="M177.9 375.9 L162.4 361.6 L141.2 363.1 L142.6 350.4 L131.9 340.6 L117.3 351.6 L114.1 360.1 L106.0 362.3 L102.4 351.1 L107.0 340.4 L107.3 325.3 L115.3 314.3 L112.3 296.3 L126.6 291.9 L134.8 283.8 L144.4 271.2 L141.9 259.8 L143.6 252.4 L154.1 255.7 L163.2 251.7 L179.0 259.3 L189.7 256.9 L189.2 265.3 L196.9 271.0 L200.3 279.5 L203.0 279.6 L223.7 274.8 L229.7 279.1 L237.1 272.9 L246.6 273.1 L243.9 268.7 L245.6 265.1 L261.6 262.3 L269.8 250.3 L290.7 251.8 L315.6 247.0 L329.9 247.5 L327.7 235.1 L333.7 231.1 L336.4 230.7 L337.4 236.9 L345.4 235.1 L355.0 236.4 L363.0 245.9 L370.5 245.6 L378.6 254.5 L377.5 260.1 L382.3 269.7 L360.6 289.4 L350.0 295.3 L319.0 298.9 L317.3 316.9 L322.3 332.2 L280.4 348.0 L267.2 341.8 L258.3 345.3 L251.4 343.0 L243.7 348.0 L234.8 344.6 L216.9 348.0 L198.9 378.6 L177.9 375.9Z" tabindex="0"
+                  role="button" aria-label="Tyrol in 2030: total 339 megawatts. Household 161, commercial 86, large-scale 92."></path>
+          </g></g>
+            <g class="labels">
+          <g class="label-group" data-region="Burgenland" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="788.9" y="254.5">Burgenland</text>
+            <text class="region-value" x="788.9" y="277.5">603</text>
+          </g>
+          <g class="label-group" data-region="Lower Austria" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="682.1" y="140.7">Lower Austria</text>
+            <text class="region-value" x="682.1" y="163.7">1,349</text>
+          </g>
+          <g class="label-group small" data-region="Vienna" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="776.2" y="140.6">Vienna</text>
+            <text class="region-value" x="776.2" y="163.6">242</text>
+          </g>
+          <g class="label-group" data-region="Carinthia" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="512.8" y="377.1">Carinthia</text>
+            <text class="region-value" x="512.8" y="400.1">411</text>
+          </g>
+          <g class="label-group" data-region="Styria" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="630.2" y="301.3">Styria</text>
+            <text class="region-value" x="630.2" y="324.3">800</text>
+          </g>
+          <g class="label-group" data-region="Upper Austria" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="483.5" y="156.5">Upper Austria</text>
+            <text class="region-value" x="483.5" y="179.5">921</text>
+          </g>
+          <g class="label-group" data-region="Salzburg" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="445.9" y="259.6">Salzburg</text>
+            <text class="region-value" x="445.9" y="282.6">266</text>
+          </g>
+          <g class="label-group" data-region="Vorarlberg" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="80.7" y="296.3">Vorarlberg</text>
+            <text class="region-value" x="80.7" y="319.3">120</text>
+          </g>
+          <g class="label-group small" data-region="East Tyrol" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="365.2" y="353.7">East Tyrol</text>
+            <text class="region-value" x="365.2" y="376.7">24</text>
+          </g>
+          <g class="label-group" data-region="Tyrol" data-year="2030" aria-hidden="true">
+            <text class="region-name" x="216.1" y="297.6">Tyrol</text>
+            <text class="region-value" x="216.1" y="320.6">339</text>
+          </g></g>
+          </svg></div>
+        </figure>
+
+        <div class="interlude">
+          <p>
+            In 2026, Austria has around one gigawatt of battery power. By 2030,
+            the target is five gigawatts.
+          </p>
+          <p>
+            Battery power rises from <strong>5,075 MW</strong> in 2030
+            to <strong>8,698 MW</strong> in 2040. The maps show
+            household, commercial, and large-scale storage by region; the bar
+            chart below shows the change.
+          </p>
+        </div>
+
+
+        <figure class="map-card map-card--accent">
+          <div class="map-head">
+            <div>
+              <p class="kicker">Battery power</p>
+              <h3>2040</h3>
+            </div>
+            <span class="unit">MW</span>
+          </div>
+          <div class="map-scroll">
+          <svg class="map" viewBox="0 0 900 470" role="img"
+               aria-labelledby="map-title-2040 map-desc-2040">
+            <title id="map-title-2040">Battery power by region, 2040</title>
+            <desc id="map-desc-2040">Map of Austria. The number in each region is
+              total battery power in megawatts for 2040. Hover or focus to see
+              household, commercial, and large-scale storage.</desc>
+            <g class="regions">
+          <g class="region-group" data-region="Burgenland" data-year="2040">
+            <path class="region" d="M789.9 294.0 L785.6 308.6 L795.0 317.7 L790.4 324.4 L793.2 329.4 L790.7 338.8 L771.6 340.2 L752.8 361.2 L740.2 367.0 L753.7 339.2 L749.7 328.6 L750.3 314.7 L741.4 284.8 L746.0 277.3 L755.8 273.8 L767.2 268.1 L772.1 259.3 L770.9 249.6 L776.0 238.1 L768.9 229.6 L767.2 222.0 L776.5 200.1 L786.8 190.5 L797.3 196.5 L810.0 178.7 L827.0 168.9 L837.4 172.4 L839.2 162.5 L846.5 159.7 L848.2 172.4 L857.3 176.9 L852.0 182.0 L851.1 193.6 L844.9 200.7 L848.4 208.2 L848.6 224.6 L832.6 228.3 L827.7 225.2 L818.1 229.9 L811.4 222.2 L800.0 219.1 L781.1 234.2 L806.3 241.7 L811.9 252.9 L806.5 267.8 L788.1 275.8 L784.4 283.5 L789.9 294.0Z" tabindex="0"
+                  role="button" aria-label="Burgenland in 2040: total 655 megawatts. Household 342, commercial 112, large-scale 201."></path>
+          </g>
+          <g class="region-group" data-region="Lower Austria" data-year="2040">
+            <path class="region" d="M768.9 229.6 L776.0 238.1 L770.9 249.6 L772.1 259.3 L767.2 268.1 L755.8 273.8 L748.2 259.4 L742.5 262.5 L720.4 251.7 L719.7 242.9 L710.9 241.6 L693.9 224.6 L685.4 224.1 L669.6 214.0 L652.2 218.0 L649.7 223.4 L638.6 226.7 L629.8 225.8 L619.4 231.6 L601.3 226.5 L598.9 211.3 L603.0 205.6 L602.1 201.7 L574.8 186.4 L571.0 177.4 L573.0 170.3 L572.5 158.5 L576.9 149.4 L595.0 161.1 L622.3 150.0 L625.9 143.0 L621.9 133.4 L622.8 126.6 L613.8 112.7 L615.6 105.2 L593.9 94.3 L598.0 77.9 L606.6 64.3 L622.1 64.0 L625.6 26.0 L637.8 28.2 L644.9 35.2 L662.5 30.3 L681.7 41.1 L704.0 49.3 L713.8 47.6 L738.0 63.3 L762.4 66.0 L771.5 63.9 L779.6 54.7 L788.8 54.2 L804.4 64.2 L822.9 67.2 L829.4 81.6 L831.0 94.4 L821.4 110.2 L822.5 123.7 L832.7 137.7 L836.5 151.7 L846.5 159.7 L839.2 162.5 L837.4 172.4 L827.0 168.9 L810.0 178.7 L797.3 196.5 L786.8 190.5 L776.5 200.1 L767.2 222.0 L768.9 229.6Z M764.2 162.3 L776.9 161.8 L785.9 156.4 L794.6 158.1 L790.8 152.4 L789.9 139.7 L776.1 131.3 L754.6 142.8 L753.0 155.1 L764.2 162.3Z" tabindex="0"
+                  role="button" aria-label="Lower Austria in 2040: total 2,412 megawatts. Household 1,158, commercial 514, large-scale 740."></path>
+          </g>
+          <g class="region-group" data-region="Vienna" data-year="2040">
+            <path class="region" d="M794.6 158.1 L785.9 156.4 L776.9 161.8 L764.2 162.3 L753.0 155.1 L754.6 142.8 L776.1 131.3 L789.9 139.7 L790.8 152.4 L794.6 158.1Z" tabindex="0"
+                  role="button" aria-label="Vienna in 2040: total 401 megawatts. Household 151, commercial 127, large-scale 123."></path>
+          </g>
+          <g class="region-group" data-region="Carinthia" data-year="2040">
+            <path class="region" d="M542.7 433.9 L535.4 427.8 L515.0 422.1 L493.1 421.2 L470.1 414.4 L443.2 416.5 L430.5 410.2 L394.4 403.8 L386.0 403.4 L381.6 399.8 L385.2 387.9 L394.5 384.4 L408.2 382.3 L411.1 379.0 L399.1 367.7 L397.5 360.3 L394.7 358.0 L387.2 349.4 L387.6 340.5 L378.5 329.8 L384.5 325.5 L394.9 330.3 L422.4 342.8 L453.8 330.5 L488.7 339.9 L500.4 354.6 L507.7 358.9 L517.9 354.9 L544.2 334.9 L566.6 346.8 L614.5 336.6 L627.5 347.2 L633.6 357.5 L631.0 377.1 L635.5 381.9 L636.3 395.1 L639.9 398.8 L619.4 407.2 L612.9 421.0 L603.4 424.1 L598.0 431.4 L589.6 435.2 L586.2 444.0 L581.9 437.4 L571.8 433.1 L542.7 433.9Z" tabindex="0"
+                  role="button" aria-label="Carinthia in 2040: total 765 megawatts. Household 349, commercial 179, large-scale 237."></path>
+          </g>
+          <g class="region-group" data-region="Styria" data-year="2040">
+            <path class="region" d="M676.6 397.7 L639.9 398.8 L636.3 395.1 L635.5 381.9 L631.0 377.1 L633.6 357.5 L627.5 347.2 L614.5 336.6 L566.6 346.8 L544.2 334.9 L517.9 354.9 L507.7 358.9 L500.4 354.6 L507.9 346.0 L512.6 329.0 L519.1 323.2 L508.7 305.9 L502.7 300.5 L490.6 303.9 L480.9 301.1 L479.1 289.8 L476.8 279.8 L478.6 271.0 L493.4 270.6 L496.4 261.9 L490.8 253.0 L491.0 245.4 L498.2 233.6 L523.8 234.9 L529.9 247.4 L543.8 243.2 L556.5 248.9 L582.3 231.3 L601.3 226.5 L619.4 231.6 L629.8 225.8 L638.6 226.7 L649.7 223.4 L652.2 218.0 L669.6 214.0 L685.4 224.1 L693.9 224.6 L710.9 241.6 L719.7 242.9 L720.4 251.7 L742.5 262.5 L748.2 259.4 L755.8 273.8 L746.0 277.3 L741.4 284.8 L750.3 314.7 L749.7 328.6 L753.7 339.2 L740.2 367.0 L742.4 391.3 L718.1 387.9 L703.3 388.7 L687.2 403.0 L676.6 397.7Z" tabindex="0"
+                  role="button" aria-label="Styria in 2040: total 1,447 megawatts. Household 669, commercial 329, large-scale 449."></path>
+          </g>
+          <g class="region-group" data-region="Upper Austria" data-year="2040">
+            <path class="region" d="M571.0 177.4 L574.8 186.4 L602.1 201.7 L603.0 205.6 L598.9 211.3 L601.3 226.5 L582.3 231.3 L556.5 248.9 L543.8 243.2 L529.9 247.4 L523.8 234.9 L498.2 233.6 L491.0 245.4 L490.8 253.0 L496.4 261.9 L493.4 270.6 L478.6 271.0 L471.1 267.4 L468.0 258.1 L472.4 234.5 L464.9 229.1 L462.5 219.8 L447.9 213.0 L447.0 198.2 L452.0 192.6 L448.4 186.6 L433.9 192.1 L418.9 182.3 L401.3 188.3 L390.0 169.8 L403.2 156.6 L410.5 155.1 L420.2 146.5 L435.0 141.3 L445.6 140.1 L458.7 129.2 L463.8 108.0 L462.6 101.1 L470.4 94.5 L492.9 106.7 L502.5 90.9 L499.9 75.0 L504.4 65.8 L522.1 76.9 L525.7 83.2 L524.1 86.9 L531.1 93.6 L556.5 98.8 L570.8 86.5 L593.9 94.3 L615.6 105.2 L613.8 112.7 L622.8 126.6 L621.9 133.4 L625.9 143.0 L622.3 150.0 L595.0 161.1 L576.9 149.4 L572.5 158.5 L573.0 170.3 L571.0 177.4Z M474.7 224.6 L473.3 218.2 L467.0 221.8 L468.6 225.3 L474.7 224.6Z" tabindex="0"
+                  role="button" aria-label="Upper Austria in 2040: total 1,616 megawatts. Household 737, commercial 378, large-scale 501."></path>
+          </g>
+          <g class="region-group" data-region="Salzburg" data-year="2040">
+            <path class="region" d="M512.6 329.0 L507.9 346.0 L500.4 354.6 L488.7 339.9 L453.8 330.5 L422.4 342.8 L394.9 330.3 L384.5 325.5 L378.5 329.8 L358.7 321.0 L348.6 323.2 L333.6 334.1 L322.3 332.2 L317.3 316.9 L319.0 298.9 L350.0 295.3 L360.6 289.4 L382.3 269.7 L377.5 260.1 L378.6 254.5 L370.5 245.6 L374.7 239.5 L383.5 237.8 L393.5 246.0 L394.9 257.4 L407.2 267.6 L416.7 271.3 L420.8 263.6 L424.9 240.2 L419.0 233.0 L407.2 231.7 L415.6 210.7 L409.6 197.9 L403.0 193.6 L401.3 188.3 L418.9 182.3 L433.9 192.1 L448.4 186.6 L452.0 192.6 L447.0 198.2 L447.9 213.0 L462.5 219.8 L464.9 229.1 L472.4 234.5 L468.0 258.1 L471.1 267.4 L478.6 271.0 L476.8 279.8 L479.1 289.8 L480.9 301.1 L490.6 303.9 L502.7 300.5 L508.7 305.9 L519.1 323.2 L512.6 329.0Z M467.0 221.8 L473.3 218.2 L474.7 224.6 L468.6 225.3 L467.0 221.8Z" tabindex="0"
+                  role="button" aria-label="Salzburg in 2040: total 510 megawatts. Household 246, commercial 106, large-scale 158."></path>
+          </g>
+          <g class="region-group" data-region="Vorarlberg" data-year="2040">
+            <path class="region" d="M103.3 267.9 L104.7 280.8 L115.1 278.4 L117.0 283.2 L112.3 296.3 L115.3 314.3 L107.3 325.3 L107.0 340.4 L102.4 351.1 L106.0 362.3 L99.8 362.4 L85.8 351.4 L78.1 346.8 L77.5 335.4 L49.3 326.6 L51.5 312.4 L42.7 293.1 L51.8 280.3 L56.7 277.2 L56.9 268.7 L49.4 260.0 L47.8 250.5 L62.5 252.8 L73.2 245.2 L80.0 252.3 L91.6 251.8 L94.5 261.9 L103.3 267.9Z" tabindex="0"
+                  role="button" aria-label="Vorarlberg in 2040: total 233 megawatts. Household 120, commercial 41, large-scale 72."></path>
+          </g>
+          <g class="region-group" data-region="East Tyrol" data-year="2040">
+            <path class="region" d="M378.5 329.8 L387.6 340.5 L387.2 349.4 L394.7 358.0 L397.5 360.3 L399.1 367.7 L411.1 379.0 L408.2 382.3 L394.5 384.4 L385.2 387.9 L381.6 399.8 L358.5 396.0 L338.6 378.5 L336.8 365.0 L324.1 358.2 L321.7 343.5 L333.6 334.1 L348.6 323.2 L358.7 321.0 L378.5 329.8Z" tabindex="0"
+                  role="button" aria-label="East Tyrol in 2040: total 45 megawatts. Household 20, commercial 11, large-scale 14."></path>
+          </g>
+          <g class="region-group" data-region="Tyrol" data-year="2040">
+            <path class="region" d="M177.9 375.9 L162.4 361.6 L141.2 363.1 L142.6 350.4 L131.9 340.6 L117.3 351.6 L114.1 360.1 L106.0 362.3 L102.4 351.1 L107.0 340.4 L107.3 325.3 L115.3 314.3 L112.3 296.3 L126.6 291.9 L134.8 283.8 L144.4 271.2 L141.9 259.8 L143.6 252.4 L154.1 255.7 L163.2 251.7 L179.0 259.3 L189.7 256.9 L189.2 265.3 L196.9 271.0 L200.3 279.5 L203.0 279.6 L223.7 274.8 L229.7 279.1 L237.1 272.9 L246.6 273.1 L243.9 268.7 L245.6 265.1 L261.6 262.3 L269.8 250.3 L290.7 251.8 L315.6 247.0 L329.9 247.5 L327.7 235.1 L333.7 231.1 L336.4 230.7 L337.4 236.9 L345.4 235.1 L355.0 236.4 L363.0 245.9 L370.5 245.6 L378.6 254.5 L377.5 260.1 L382.3 269.7 L360.6 289.4 L350.0 295.3 L319.0 298.9 L317.3 316.9 L322.3 332.2 L280.4 348.0 L267.2 341.8 L258.3 345.3 L251.4 343.0 L243.7 348.0 L234.8 344.6 L216.9 348.0 L198.9 378.6 L177.9 375.9Z" tabindex="0"
+                  role="button" aria-label="Tyrol in 2040: total 614 megawatts. Household 277, commercial 147, large-scale 190."></path>
+          </g></g>
+            <g class="labels">
+          <g class="label-group" data-region="Burgenland" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="788.9" y="254.5">Burgenland</text>
+            <text class="region-value" x="788.9" y="277.5">655</text>
+          </g>
+          <g class="label-group" data-region="Lower Austria" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="682.1" y="140.7">Lower Austria</text>
+            <text class="region-value" x="682.1" y="163.7">2,412</text>
+          </g>
+          <g class="label-group small" data-region="Vienna" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="776.2" y="140.6">Vienna</text>
+            <text class="region-value" x="776.2" y="163.6">401</text>
+          </g>
+          <g class="label-group" data-region="Carinthia" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="512.8" y="377.1">Carinthia</text>
+            <text class="region-value" x="512.8" y="400.1">765</text>
+          </g>
+          <g class="label-group" data-region="Styria" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="630.2" y="301.3">Styria</text>
+            <text class="region-value" x="630.2" y="324.3">1,447</text>
+          </g>
+          <g class="label-group" data-region="Upper Austria" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="483.5" y="156.5">Upper Austria</text>
+            <text class="region-value" x="483.5" y="179.5">1,616</text>
+          </g>
+          <g class="label-group" data-region="Salzburg" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="445.9" y="259.6">Salzburg</text>
+            <text class="region-value" x="445.9" y="282.6">510</text>
+          </g>
+          <g class="label-group" data-region="Vorarlberg" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="80.7" y="296.3">Vorarlberg</text>
+            <text class="region-value" x="80.7" y="319.3">233</text>
+          </g>
+          <g class="label-group small" data-region="East Tyrol" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="365.2" y="353.7">East Tyrol</text>
+            <text class="region-value" x="365.2" y="376.7">45</text>
+          </g>
+          <g class="label-group" data-region="Tyrol" data-year="2040" aria-hidden="true">
+            <text class="region-name" x="216.1" y="297.6">Tyrol</text>
+            <text class="region-value" x="216.1" y="320.6">614</text>
+          </g></g>
+          </svg></div>
+        </figure>
+      </div>
+
+      <p class="map-key">
+        <strong>Hover or focus</strong> a region to see household, commercial
+        and large-scale storage · click to pin.
+      </p>
+    </section>
+
+    <p class="before-change">
+      However, it remains unclear how much energy storage capacity will be
+      needed. According to experts, the tariffs for using the power grid are
+      what will make or break the development.
+    </p>
+
+    <section class="section" id="change">
+      <div class="section-head">
+        <div>
+          <h2>Change by region</h2>
+          <p>2040 minus 2030, sorted by absolute increase.</p>
+        </div>
+        <div class="toggle" role="group" aria-label="Chart measure">
+          <button type="button" data-measure="abs" class="is-active" aria-pressed="true">Absolute (MW)</button>
+          <button type="button" data-measure="pct" aria-pressed="false">Percent (%)</button>
+        </div>
+      </div>
+
+      <figure class="chart-card">
+        <div class="chart-head">
+          <div>
+            <span class="kicker">Austria</span>
+            <strong>+3,623 MW</strong>
+            <span class="chart-sub">+71.4% vs 2030</span>
+          </div>
+          <span class="unit" id="chartUnit">MW</span>
+        </div>
+
+        <div class="chart-scroll">
+          <svg id="changeChart" viewBox="0 0 900 440" role="img"
+               aria-labelledby="chartTitle chartDesc">
+            <title id="chartTitle">Change in battery power by region, 2030 to 2040</title>
+            <desc id="chartDesc">Bar chart of the absolute increase in total battery power by region.</desc>
+            <g id="chartBody"></g>
+          </svg>
+        </div>
+
+        <figcaption>
+          Hover a bar for the underlying 2030 and 2040 values. Regions are
+          ordered by absolute increase.
+        </figcaption>
+
+        <table class="sr-only">
+          <caption>Change by region, 2030 to 2040</caption>
+          <thead>
+            <tr>
+              <th scope="col">Region</th>
+              <th scope="col">2030 (MW)</th>
+              <th scope="col">2040 (MW)</th>
+              <th scope="col">Change (MW)</th>
+              <th scope="col">Change (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <th scope="row">Burgenland</th>
+                <td>603</td>
+                <td>655</td>
+                <td>+52</td>
+                <td>+8.6%</td>
+              </tr>
+              <tr>
+                <th scope="row">Lower Austria</th>
+                <td>1,349</td>
+                <td>2,412</td>
+                <td>+1,063</td>
+                <td>+78.8%</td>
+              </tr>
+              <tr>
+                <th scope="row">Vienna</th>
+                <td>242</td>
+                <td>401</td>
+                <td>+159</td>
+                <td>+65.7%</td>
+              </tr>
+              <tr>
+                <th scope="row">Carinthia</th>
+                <td>411</td>
+                <td>765</td>
+                <td>+354</td>
+                <td>+86.1%</td>
+              </tr>
+              <tr>
+                <th scope="row">Styria</th>
+                <td>800</td>
+                <td>1,447</td>
+                <td>+647</td>
+                <td>+80.9%</td>
+              </tr>
+              <tr>
+                <th scope="row">Upper Austria</th>
+                <td>921</td>
+                <td>1,616</td>
+                <td>+695</td>
+                <td>+75.5%</td>
+              </tr>
+              <tr>
+                <th scope="row">Salzburg</th>
+                <td>266</td>
+                <td>510</td>
+                <td>+244</td>
+                <td>+91.7%</td>
+              </tr>
+              <tr>
+                <th scope="row">Vorarlberg</th>
+                <td>120</td>
+                <td>233</td>
+                <td>+113</td>
+                <td>+94.2%</td>
+              </tr>
+              <tr>
+                <th scope="row">East Tyrol</th>
+                <td>24</td>
+                <td>45</td>
+                <td>+21</td>
+                <td>+87.5%</td>
+              </tr>
+              <tr>
+                <th scope="row">Tyrol</th>
+                <td>339</td>
+                <td>614</td>
+                <td>+275</td>
+                <td>+81.1%</td>
+              </tr>
+          </tbody>
+        </table>
+      </figure>
+    </section>
+
+    <footer class="note">
+      <p>
+        <strong>Data:</strong> APG, PV Austria, TU Graz and d-fine (July 2025),
+        <em>Flexibilitäts- und Speicherbedarf im österreichischen Energiesystem</em>,
+        Tables 1 (p. 30) and 2 (p. 31).
+        <a href="https://pvbaustria.at/wp-content/uploads/Flexibilitaets_und_Speicherbedarf_im_AT_Energiesystem_APG_PV-Austria_TU-Graz_d-fine.pdf">Source document</a>.
+      </p>
+      <p>
+        <strong>Note:</strong> Values show battery power in MW, not storage
+        capacity in MWh.
+      </p>
+      <p>
+        <strong>Context:</strong>
+        <a href="https://www.kontext-institut.at/presse/speicherboom/">KONTEXT Institut, “So geht Speicherboom” (14 October 2026)</a> ·
+        <a href="https://www.derstandard.at/story/3000000350942/wunderwuzzi-batteriespeicher-bremst-oesterreich-den-boom">Der Standard, “Wunderwuzzi Batteriespeicher” (2026)</a>.
+      </p>
+    </footer>
+  </main>
+
+  <div class="tooltip" id="mapTooltip" role="tooltip" hidden>
+    <div class="tt-head">
+      <span class="tt-name" id="ttName"></span>
+      <span class="tt-total" id="ttTotal"></span>
+    </div>
+    <div class="tt-row"><span>Household</span><span id="ttHaushalt"></span></div>
+    <div class="tt-row"><span>Commercial</span><span id="ttGewerbe"></span></div>
+    <div class="tt-row"><span>Large-scale</span><span id="ttGross"></span></div>
+  </div>
+
+  <script>
+    (() => {
+      const DATA = {"2030":{"Burgenland":{"haushalt":332,"gewerbe":109,"gross":162,"gesamt":603},"Lower Austria":{"haushalt":683,"gewerbe":303,"gross":363,"gesamt":1349},"Vienna":{"haushalt":96,"gewerbe":81,"gross":65,"gesamt":242},"Carinthia":{"haushalt":198,"gewerbe":101,"gross":112,"gesamt":411},"Styria":{"haushalt":390,"gewerbe":192,"gross":218,"gesamt":800},"Upper Austria":{"haushalt":443,"gewerbe":227,"gross":251,"gesamt":921},"Salzburg":{"haushalt":136,"gewerbe":58,"gross":72,"gesamt":266},"Vorarlberg":{"haushalt":65,"gewerbe":22,"gross":33,"gesamt":120},"East Tyrol":{"haushalt":11,"gewerbe":6,"gross":7,"gesamt":24},"Tyrol":{"haushalt":161,"gewerbe":86,"gross":92,"gesamt":339}},"2040":{"Burgenland":{"haushalt":342,"gewerbe":112,"gross":201,"gesamt":655},"Lower Austria":{"haushalt":1158,"gewerbe":514,"gross":740,"gesamt":2412},"Vienna":{"haushalt":151,"gewerbe":127,"gross":123,"gesamt":401},"Carinthia":{"haushalt":349,"gewerbe":179,"gross":237,"gesamt":765},"Styria":{"haushalt":669,"gewerbe":329,"gross":449,"gesamt":1447},"Upper Austria":{"haushalt":737,"gewerbe":378,"gross":501,"gesamt":1616},"Salzburg":{"haushalt":246,"gewerbe":106,"gross":158,"gesamt":510},"Vorarlberg":{"haushalt":120,"gewerbe":41,"gross":72,"gesamt":233},"East Tyrol":{"haushalt":20,"gewerbe":11,"gross":14,"gesamt":45},"Tyrol":{"haushalt":277,"gewerbe":147,"gross":190,"gesamt":614}}};
+      const fmt = new Intl.NumberFormat("en-US");
+      const tooltip = document.getElementById("mapTooltip");
+      const ttName = document.getElementById("ttName");
+      const ttTotal = document.getElementById("ttTotal");
+      const ttHaushalt = document.getElementById("ttHaushalt");
+      const ttGewerbe = document.getElementById("ttGewerbe");
+      const ttGross = document.getElementById("ttGross");
+      let pinned = null;
+
+      function fillTooltip(region, year) {
+        const values = DATA[year][region];
+        ttName.textContent = region + " · " + year;
+        ttTotal.textContent = "Total " + fmt.format(values.gesamt) + " MW";
+        ttHaushalt.textContent = fmt.format(values.haushalt) + " MW";
+        ttGewerbe.textContent = fmt.format(values.gewerbe) + " MW";
+        ttGross.textContent = fmt.format(values.gross) + " MW";
+      }
+
+      function placeTooltip(x, y) {
+        tooltip.hidden = false;
+        const rect = tooltip.getBoundingClientRect();
+        const gap = 14;
+        let left = x + gap;
+        let top = y + gap;
+
+        if (left + rect.width + 8 > window.innerWidth) {
+          left = x - rect.width - gap;
+        }
+        if (top + rect.height + 8 > window.innerHeight) {
+          top = y - rect.height - gap;
+        }
+
+        tooltip.style.left = Math.max(8, left) + "px";
+        tooltip.style.top = Math.max(8, top) + "px";
+      }
+
+      function setActive(region) {
+        document.querySelectorAll(".region-group").forEach(group => {
+          group.classList.toggle("is-active", group.dataset.region === region);
+        });
+        document.querySelectorAll(".label-group").forEach(group => {
+          group.classList.toggle("is-active", group.dataset.region === region);
+        });
+      }
+
+      function clearPinned() {
+        pinned = null;
+        tooltip.hidden = true;
+        setActive(null);
+      }
+
+      document.querySelectorAll(".region-group").forEach(group => {
+        const region = group.dataset.region;
+        const year = group.dataset.year;
+        const path = group.querySelector(".region");
+
+        group.addEventListener("mouseenter", event => {
+          if (pinned) return;
+          setActive(region);
+          fillTooltip(region, year);
+          placeTooltip(event.clientX, event.clientY);
+        });
+
+        group.addEventListener("mousemove", event => {
+          if (pinned) return;
+          placeTooltip(event.clientX, event.clientY);
+        });
+
+        group.addEventListener("mouseleave", () => {
+          if (!pinned) {
+            tooltip.hidden = true;
+            setActive(null);
+          }
+        });
+
+        path.addEventListener("click", event => {
+          event.stopPropagation();
+          if (pinned && pinned.region === region && pinned.year === year) {
+            clearPinned();
+            return;
+          }
+          pinned = { region, year };
+          setActive(region);
+          fillTooltip(region, year);
+          placeTooltip(event.clientX, event.clientY);
+        });
+
+        path.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            path.click();
+          }
+        });
+
+        path.addEventListener("focus", () => {
+          if (pinned) return;
+          setActive(region);
+          fillTooltip(region, year);
+          const rect = path.getBoundingClientRect();
+          placeTooltip(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        path.addEventListener("blur", () => {
+          if (!pinned) {
+            tooltip.hidden = true;
+            setActive(null);
+          }
+        });
+      });
+
+      document.addEventListener("click", event => {
+        if (!event.target.closest(".region-group")) {
+          clearPinned();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const CHANGES = [{"region":"Lower Austria","before":1349,"after":2412,"change":1063,"pct":78.79911045218681},{"region":"Upper Austria","before":921,"after":1616,"change":695,"pct":75.46145494028231},{"region":"Styria","before":800,"after":1447,"change":647,"pct":80.875},{"region":"Carinthia","before":411,"after":765,"change":354,"pct":86.13138686131386},{"region":"Tyrol","before":339,"after":614,"change":275,"pct":81.12094395280236},{"region":"Salzburg","before":266,"after":510,"change":244,"pct":91.72932330827066},{"region":"Vienna","before":242,"after":401,"change":159,"pct":65.70247933884298},{"region":"Vorarlberg","before":120,"after":233,"change":113,"pct":94.16666666666667},{"region":"Burgenland","before":603,"after":655,"change":52,"pct":8.623548922056385},{"region":"East Tyrol","before":24,"after":45,"change":21,"pct":87.5}];
+      const svgBody = document.getElementById("chartBody");
+      const chartUnit = document.getElementById("chartUnit");
+      const chartDesc = document.getElementById("chartDesc");
+      const buttons = Array.from(document.querySelectorAll("[data-measure]"));
+      const fmt = value => value.toLocaleString("en-US");
+
+      function render(measure) {
+        const width = 900;
+        const left = 180;
+        const right = 100;
+        const top = 26;
+        const barHeight = 24;
+        const gap = 12;
+        const plotWidth = width - left - right;
+        const max = measure === "abs" ? 1200 : 100;
+        const axisY = top + CHANGES.length * (barHeight + gap) - gap + 14;
+
+        let parts = [];
+
+        for (let i = 0; i <= 4; i++) {
+          const x = left + (plotWidth * i) / 4;
+          const tick = (max * i) / 4;
+          const label = measure === "abs" ? fmt(tick) : tick + "%";
+          parts.push(`<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${axisY}" class="grid"></line>`);
+          parts.push(`<text x="${x}" y="${axisY + 22}" text-anchor="middle" class="axis-label">${label}</text>`);
+        }
+
+        parts.push(`<line x1="${left}" y1="${axisY}" x2="${left + plotWidth}" y2="${axisY}" class="axis"></line>`);
+
+        CHANGES.forEach((row, index) => {
+          const value = measure === "abs" ? row.change : row.pct;
+          const barWidth = Math.max(2, (value / max) * plotWidth);
+          const y = top + index * (barHeight + gap);
+          const valueLabel = measure === "abs"
+            ? "+" + fmt(row.change) + " MW"
+            : "+" + row.pct.toFixed(1) + "%";
+          const title = `${row.region}: ${fmt(row.before)} MW in 2030 → ${fmt(row.after)} MW in 2040; +${fmt(row.change)} MW (+${row.pct.toFixed(1)}%)`;
+
+          parts.push(`<text x="${left - 12}" y="${y + barHeight / 2 + 4}" text-anchor="end" class="bar-label">${row.region}</text>`);
+          parts.push(`<rect x="${left}" y="${y}" width="${barWidth}" height="${barHeight}" rx="3" class="bar"><title>${title}</title></rect>`);
+          parts.push(`<text x="${left + barWidth + 8}" y="${y + barHeight / 2 + 4}" class="bar-value">${valueLabel}</text>`);
+        });
+
+        parts.push(`<text x="${left + plotWidth}" y="${axisY + 40}" text-anchor="end" class="axis-unit">${measure === "abs" ? "MW" : "%"}</text>`);
+        svgBody.innerHTML = parts.join("");
+        chartUnit.textContent = measure === "abs" ? "MW" : "%";
+        chartDesc.textContent = measure === "abs"
+          ? "Bar chart of the absolute increase in total battery power by region."
+          : "Bar chart of the percentage increase in total battery power by region.";
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          const measure = button.dataset.measure;
+          buttons.forEach(item => {
+            const active = item === button;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          render(measure);
+        });
+      });
+
+      render("abs");
+    })();
+  </script>
+</body>
+</html>
